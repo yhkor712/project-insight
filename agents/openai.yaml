@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Insight"
+  short_description: "Visualize local code, Git changes and project decisions"
+  default_prompt: "Use $project-insight to update the offline report and explain changes since the previous analysis."
