@@ -19,6 +19,10 @@ STATUS = {"fact", "intent", "inference", "unknown", "conflict"}
 MAX_IMAGE = 8 * 1024 * 1024
 MAX_JSON = 10 * 1024 * 1024
 MAX_NOTES = 4 * 1024 * 1024
+MERMAID_TYPES = ("flowchart", "sequenceDiagram", "stateDiagram-v2", "erDiagram")
+# The report owns colours and layout, so every diagram looks the same.
+MERMAID_BLOCKED = re.compile(r"^\s*(classDef|style|linkStyle|click|href)\b", re.M)
+EXTERNAL_URL = re.compile(r"""url\s*\(\s*(?!\s|['"]?\s*#)[^)]""", re.I)
 
 def require(condition, message):
     if not condition:
@@ -84,6 +88,17 @@ def validate_model(model):
         string(item.get("description"), label + ".description")
         string(item.get("file"), label + ".file")
         check_status(item, label)
+        nodes = object_(item.get("nodes", {}), label + ".nodes")
+        require(not nodes or item["file"].lower().endswith(".mmd"), label + ".nodes: only for .mmd flowcharts")
+        for key, raw in nodes.items():
+            node = object_(raw, f"{label}.nodes.{key}")
+            string(node.get("title"), f"{label}.nodes.{key}.title")
+            string(node.get("description"), f"{label}.nodes.{key}.description")
+            strings(node.get("evidence"), f"{label}.nodes.{key}.evidence")
+            if "diagram" in node:
+                target = string(node["diagram"], f"{label}.nodes.{key}.diagram")
+                require(target != item["file"] and any(isinstance(d, dict) and d.get("file") == target for d in model["diagrams"]),
+                        f"{label}.nodes.{key}.diagram: must name another diagram in this report")
     files = array(model.get("files"), "files")
     for i, entry in enumerate(files):
         label = f"files[{i}]"
@@ -127,17 +142,26 @@ def encode_diagram(out, relative):
                 require(not key.startswith("on"), "Event handler not allowed: " + relative)
                 if key == "href":
                     require(raw.startswith("#"), "External href not allowed: " + relative)
-                require(not re.search(r"url\s*\(\s*['\"]?(?!#)[^)]", raw, re.I), "External URL not allowed: " + relative)
+                require(not EXTERNAL_URL.search(raw), "External URL not allowed: " + relative)
                 require("@import" not in raw.lower(), "CSS import not allowed: " + relative)
             if tag == "style":
                 style = elem.text or ""
-                require(not re.search(r"@import|url\s*\(\s*['\"]?(?!#)", style, re.I), "External CSS reference not allowed: " + relative)
+                require("@import" not in style.lower() and not EXTERNAL_URL.search(style), "External CSS reference not allowed: " + relative)
         mime = "image/svg+xml"
+    elif suffix == ".mmd":
+        source = data.decode("utf-8")
+        require(len(source) <= 50000, "Mermaid source too long: " + relative)
+        require("%%{" not in source and not re.match(r"\s*---", source), "Mermaid config is set by the report, remove it: " + relative)
+        first = next((l.strip() for l in source.splitlines() if l.strip() and not l.strip().startswith("%%")), "")
+        require(first.split(" ")[0] in MERMAID_TYPES, "Mermaid must start with " + ", ".join(MERMAID_TYPES) + ": " + relative)
+        blocked = MERMAID_BLOCKED.search(source)
+        require(not blocked, f"Remove '{blocked.group(1) if blocked else ''}'; use :::main, :::ext or :::warn: {relative}")
+        return {"mermaid": source}
     elif suffix == ".png":
         require(data.startswith(b"\x89PNG\r\n\x1a\n"), "Invalid PNG: " + relative)
         mime = "image/png"
     else:
-        raise ValueError("Use SVG or PNG: " + relative)
+        raise ValueError("Use MMD, SVG or PNG: " + relative)
     return f"data:{mime};base64," + base64.b64encode(data).decode("ascii")
 
 def atomic_write(path, body):
@@ -198,6 +222,12 @@ def build(root):
     require(notes_path.stat().st_size <= MAX_NOTES, "notes.md too large")
     notes = notes_path.read_text(encoding="utf-8")
     images = {d["file"]: encode_diagram(out, d["file"]) for d in model["diagrams"]}
+    for d in model["diagrams"]:
+        if d.get("nodes"):
+            source = images[d["file"]]["mermaid"]
+            require(source.lstrip().startswith("flowchart"), "nodes only work with flowchart: " + d["file"])
+            for key in d["nodes"]:
+                require(re.search(r"(?<!\w)" + re.escape(key) + r"(?!\w)", source), f"nodes.{key} is not in {d['file']}")
     state = {"model": model, "notes": notes, "images": images}
     snapshots=load_history(out)
     previous=snapshots[-1]["state"] if snapshots else None
@@ -232,7 +262,13 @@ def build(root):
     packed = canonical(data).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     template = (Path(__file__).resolve().parents[1] / "assets" / "template.html").read_text(encoding="utf-8")
     require(template.count("__PROJECT_INSIGHT_DATA__") == 1, "Broken report template")
-    html = template.replace("__PROJECT_INSIGHT_DATA__", packed, 1)
+    uses_mermaid = any(isinstance(i, dict) for s in snapshots for i in s["state"]["images"].values())
+    library = ""
+    if uses_mermaid:
+        source = (Path(__file__).resolve().parents[1] / "assets" / "mermaid.min.js").read_text(encoding="utf-8")
+        library = "<script>" + source.replace("</script", "<\\/script") + "</script>\n"
+    require(template.count("__MERMAID_LIB__") == 1, "Broken report template")
+    html = template.replace("__MERMAID_LIB__", library, 1).replace("__PROJECT_INSIGHT_DATA__", packed, 1)
     if new_snapshot:
         snapshot_path = history_dir / (current["id"] + ".json")
         require(not snapshot_path.exists(), "Snapshot already exists; retry")

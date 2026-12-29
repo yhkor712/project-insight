@@ -3,7 +3,7 @@ name: project-insight
 description: Analyze local source code and make a unified, offline HTML report of the project's architecture, component responsibilities, data relationships, workflows, communication, deployment and relevant file structure. Use when asked to understand, visualize, explain, review, initialize or update Project Insight, record related discussion or design decisions, correct an AI misunderstanding, compare previous project analyses, or trace intervening local Git commits and iterations. Work with Claude Code or Codex on local files without modifying application code.
 ---
 
-# Project Insight v0.2.0
+# Project Insight v0.4.0
 
 Understand the actual implementation first; present the understanding in one browser report. Default to Traditional Chinese, retaining exact technical names; adapt content language on request. Keep the workflow local, read-only with respect to application code, and lightweight.
 
@@ -11,6 +11,7 @@ Understand the actual implementation first; present the understanding in one bro
 
 - **Initialize / analyze:** Inspect the current project and generate the report.
 - **Update / expand:** Read existing project.json and notes.md; identify changes and re-check affected conclusions, then regenerate the report. Perform a full re-analysis if scope is unclear or large changes warrant it.
+- **Go deeper into one part:** Read that part's function bodies, callers and failure paths. Add detail diagrams linked from the overview node and matching findings, as described under "Work in two levels" in references/model.md. Leave other parts unchanged.
 - **Record discussion:** Append a concise dated note to notes.md based only on accessible conversation, then build the report. Do not change analysis metadata if code was not re-analyzed. If no report exists, ask whether to initialize it, or save just the requested note.
 - **Correct:** Append the user's correction to notes.md, separating intended design from verified implementation. Re-read relevant code; update the model and diagrams only where evidence warrants change. Keep any unresolved mismatch visible.
 - **Compare / view:** Read the current and selected historical snapshots and explain semantic changes; distinguish code changes from changes in interpretation. Do not rewrite or create a new analysis merely to view history.
@@ -35,14 +36,14 @@ Understand the actual implementation first; present the understanding in one bro
    - `unknown`: insufficient evidence, explicitly say what remains unverified.
    - `conflict`: observed mismatch between stated design and implementation; identify both.
    Never invent a file, function, line, runtime behavior or conversation. Cite evidence for important relationships and diagrams, not only the overall summary. Do not include secret values, raw credentials, full source files, or unnecessary chat contents.
-5. Read `references/model.md` for the schema. Write `.project-insight/project.json` and create `diagrams/` as needed. Choose diagrams that actually help explain the project, not a fixed checklist: system overview, dependencies, data/ER, workflows, protocol sequence, state machine, deployment, etc. Small readable diagrams are preferred to a huge graph. Generate SVG directly (no libraries required) or local PNG/SVG via an already available tool. Put all diagram files in `diagrams/` and reference them from project.json. Show direction, meaningful labels, cardinality or ordering where needed and make uncertainty obvious. Give each diagram a plain-language explanation and evidence. Keep diagram content consistent with the model; preserve text and use viewBox, adequate space, no script/external refs. Do not require the user to learn diagram syntax or install a renderer. If no useful diagram can be supported, explicitly explain why and leave diagrams empty; never invent topology.
+5. Read `references/model.md` for the schema. Write `.project-insight/project.json` and create `diagrams/` as needed. Choose diagrams that actually help explain the project, not a fixed checklist: system overview, dependencies, data/ER, workflows, protocol sequence, state machine, deployment, etc. Always go beyond the overview: add linked detail diagrams for the most important parts. Small readable diagrams are preferred to a huge graph. Write Mermaid source as `diagrams/*.mmd` following "Diagram assets" in references/model.md; the report renders it offline. Give flowcharts a `nodes` object explaining each box with evidence. Use SVG or PNG only where Mermaid cannot express the content. Put all diagram files in `diagrams/` and reference them from project.json. Show direction, meaningful labels, cardinality or ordering where needed and make uncertainty obvious. Give each diagram a plain-language explanation and evidence. Keep diagram content consistent with the model; follow the size limits and class names in the reference; never set colours or Mermaid config. Do not require the user to learn diagram syntax or install a renderer. If no useful diagram can be supported, explicitly explain why and leave diagrams empty; never invent topology.
 6. Keep `notes.md` append-only. When recording discussions, summarize the project-related decision/question, date, correction/intent and unresolved items; don't invent earlier discussions or claim to capture sessions you cannot see. Preserve prior notes verbatim. Do not copy raw transcripts unless explicitly asked and reviewed for sensitive content.
 7. Run the bundled Python 3 script (use absolute paths or substitute them):
    ```bash
    python3 /path/to/project-insight/scripts/build.py --project /path/to/project
    ```
    The builder validates JSON and diagram assets, generates the self-contained `index.html`, and saves a separate immutable snapshot for each distinct published state. It includes the history and notes in the HTML. It does not analyze code itself. Fix validation errors and rerun; never fabricate evidence to satisfy validation. Avoid editing index.html or history snapshots directly. Confirm the report file exists and state the scope, path, key unknowns and whether this was a complete or partial analysis. Open the report in a browser only if the user asks or suitable tools are available for local validation.
-8. For updates, retain unchanged diagrams if evidence remains current; replace only referenced changed assets. Do not remove history or unrelated user files. All interactions remain through the coding agent; the HTML is a read-only, offline view.
+8. For updates, retain unchanged diagrams if evidence remains current; replace only referenced changed assets. When a diagram changes and is still SVG, rewrite it as Mermaid; convert the rest only if the user asks. Do not remove history or unrelated user files. All interactions remain through the coding agent; the HTML is a read-only, offline view.
 
 ## Output
 
@@ -51,7 +52,7 @@ Understand the actual implementation first; present the understanding in one bro
   index.html          # only file the user needs to open
   project.json        # current analysis, evidence and diagram manifest
   notes.md            # appended discussions, design intent, corrections
-  diagrams/           # SVG/PNG visualizations
+  diagrams/           # Mermaid sources (.mmd), SVG/PNG when needed
   history/            # immutable published report snapshots (JSON)
 ```
 

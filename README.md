@@ -1,4 +1,4 @@
-# Project Insight v0.2.0
+# Project Insight v0.4.0
 
 讓 Claude Code 或 Codex 理解現有專案，將架構、資料關係、流程、檔案、討論記錄和歷史快照集中在一個離線 HTML。這是 Skill，不是獨立程式碼掃描器；AI 負責分析，Python 指令負責打包。
 
@@ -44,11 +44,12 @@ Codex 可輸入 `$project-insight`（或明確要求使用 project-insight Skill
 |---|---|
 | 初始化 Project Insight | 完整理解專案，生成報告 |
 | 更新 Project Insight | 重新檢查改動並保存快照 |
+| 深入分析告警模組，更新 Project Insight | 只針對一個模組補上內部流程、判斷條件與失敗路徑 |
 | 將剛才的討論記錄到 Project Insight | 追加設計決策及問題 |
 | 你對權限的理解錯了，請修正 Project Insight | 保留糾正，重新核對程式碼 |
 | 比較目前與上次分析 | 查閱歷史資料 |
 
-AI 必須先讀取程式碼、建立 JSON 和 SVG/PNG，然後執行打包腳本。報告生成後，直接開啟：
+AI 必須先讀取程式碼、建立 JSON 和 Mermaid 圖形，然後執行打包腳本。報告生成後，直接開啟：
 
 ```bash
 # macOS
@@ -68,11 +69,11 @@ Windows PowerShell：`Start-Process .project-insight/index.html`。
 ├── index.html       # 自包含 HTML：概覽、圖形、文件、記錄、歷史
 ├── project.json     # 目前的分析與程式碼依據
 ├── notes.md         # 追加保存的討論、設計決策、糾正
-├── diagrams/        # 目前的 SVG/PNG 圖形
+├── diagrams/        # 目前的圖形（Mermaid 原始碼 .mmd，必要時用 SVG/PNG）
 └── history/         # 每個已發布狀態的獨立快照（包括圖形和記錄）
 ```
 
-圖形支援切換、縮放、適合寬度、全螢幕。文件可搜尋。過去快照可查看同一份五頁報告。相同內容連續打包不會新增快照。
+圖形支援切換、縮放、拖動、適合畫面、全螢幕，流程圖的方框可以點開看說明與程式碼位置。文件可搜尋。過去快照可查看同一份五頁報告。相同內容連續打包不會新增快照。
 
 ## 注意
 
@@ -96,6 +97,24 @@ bash uninstall.sh both
 
 - Claude Code Skills: https://code.claude.com/docs/en/skills
 - Codex Skills: https://developers.openai.com/codex/skills
+
+## v0.4.0 · 兩層圖形
+
+圖形分成「總覽」和「深入」。在總覽圖點開方框，選「看內部細節」，就能看到該模組內部的函式、判斷條件和失敗路徑。完整分析時，Agent 會先為 2 到 4 個最重要的部分畫深入圖；其他部分可以再要求補上。
+
+## v0.3.0 · 新介面與 Mermaid 圖形
+
+- 介面改為石墨灰，統一字級、間距與圓角。黃色和紅色只用於需要注意的內容。要換色時，改 `assets/template.html` 開頭 `:root` 的變數即可，Mermaid 圖形會一起變。
+- 圖形改用 Mermaid，AI 只寫關係，由報告自動排版。支援流程圖、時序圖、狀態圖和資料表關係圖。
+- 使用到 Mermaid 的報告會多約 2.7 MB，因為函式庫直接放進 HTML 才能離線使用，不會隨快照重複增加。需要較新的瀏覽器。
+- 舊的 SVG/PNG 照常顯示。想全部換掉時，對 Agent 說「更新 Project Insight，把現有圖形改成 Mermaid」。
+- 修正 SVG 內 `url('#id')` 帶引號或空格時被誤判為外部連結的問題。
+
+升級：`bash install.sh both --replace`。只想讓現有報告換上新介面，在專案根目錄執行 `python3 ~/.claude/skills/project-insight/scripts/build.py --project .`，不需要重新分析。
+
+內含 Mermaid 13.0.0（MIT，授權文字見 `assets/mermaid.LICENSE`）。
+
+執行測試：`python3 -m unittest discover tests`。
 
 ## v0.2.0 · 隔幾週再更新
 
