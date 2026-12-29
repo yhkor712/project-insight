@@ -51,9 +51,15 @@ aside{padding:var(--s2) 12px var(--s4);position:sticky;top:72px;height:calc(100v
 
 /* page: one rounded sheet */
 .main{background:var(--paper);border-radius:var(--r3);margin:0 var(--s3) var(--s3) 0;padding:40px clamp(20px,4vw,48px) var(--s5);min-width:0;min-height:calc(100vh - 88px)}
-.main>*{max-width:1080px}
+.main>*{max-width:1280px}
 .pagehead{margin-bottom:var(--s4)}
-.pagehead p{margin-top:var(--s1);font-size:16px;line-height:26px}
+.pagehead p{margin-top:var(--s1);font-size:16px;line-height:26px;max-width:48em}
+/* main content on the left, background on the right */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,30%,340px);gap:var(--s5);align-items:start}
+.side{display:grid;gap:var(--s3);min-width:0}
+.card{background:var(--soft);border-radius:var(--r2);padding:20px;min-width:0}
+.card h2{font-size:16px;line-height:26px;margin:0 0 var(--s1)}
+.card .desc{margin:0;font-size:14px;line-height:22px}
 .section{margin-bottom:var(--s6)}
 .panel{min-width:0}
 .panel h2{margin-bottom:var(--s3)}
@@ -62,7 +68,7 @@ aside{padding:var(--s2) 12px var(--s4);position:sticky;top:72px;height:calc(100v
 .heading-gap{margin-bottom:var(--s3)}.heading-gap h2{margin:0}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 
-.kpis{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:40px}
+.kpis{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s5)}
 .kpi{display:flex;align-items:center;gap:var(--s2);border:0;background:var(--soft);border-radius:var(--full);padding:var(--s2) 20px;transition:background .15s}
 .kpi:hover{background:var(--tint)}
 .kpi .sub{color:inherit}
@@ -71,58 +77,46 @@ aside{padding:var(--s2) 12px var(--s4);position:sticky;top:72px;height:calc(100v
 
 .tags{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
 .tag{font-size:14px;line-height:22px;background:var(--soft);border-radius:var(--full);padding:3px 12px}
-.scope{background:var(--soft);padding:var(--s3) var(--s4) 20px;border-radius:var(--r2);margin-top:var(--s4)}
-.scope .desc{margin-top:0}
 
 /* findings */
-.finding{display:grid;grid-template-columns:minmax(160px,232px) minmax(0,1fr);gap:0 var(--s5);background:var(--soft);border-radius:var(--r2);padding:20px var(--s4);margin-top:var(--s2)}
-.finding>.row{grid-row:1/span 2;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--s1)}
-.finding>.desc{margin-top:0}.finding>.evidence{grid-column:2}
+.finding{border-top:1px solid var(--tint);padding:var(--s3) 0}
+.finding>.row{flex-wrap:nowrap;align-items:flex-start}.finding h3{min-width:0;overflow-wrap:anywhere}
 .status{display:inline-flex;font-size:14px;line-height:22px;padding:1px 10px;border-radius:var(--full);white-space:nowrap;font-weight:400}
 .fact{color:var(--muted);padding-left:0;padding-right:0}
 .intent{color:#1d4f80;background:#dfecf8}.inference{color:var(--warntext);background:var(--warn)}.unknown{color:var(--greytext);background:var(--grey)}.conflict{color:#8c2d27;background:#fce1dc}
 .evidence{margin-top:var(--s1);display:flex;flex-wrap:wrap;gap:0 var(--s3)}
 .evidence code,code.path{font-size:14px;line-height:22px;color:var(--accent);overflow-wrap:anywhere}
 
-.toolbar{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
 .search,.select{border:0;background:var(--soft);border-radius:var(--full);min-height:44px;padding:9px 20px}
 .search{min-width:0;width:min(400px,100%)}.search::placeholder{color:var(--muted)}
 .select{font-size:14px;line-height:22px;min-height:36px;padding:7px 12px 7px var(--s3);border-right:12px solid transparent;background-clip:border-box}
 
-/* diagrams */
-.diagramgrid{display:grid;grid-template-columns:minmax(160px,208px) minmax(0,1fr);gap:var(--s5)}
-.diagrammenu{display:flex;flex-direction:column;gap:var(--s1);align-self:start}
-.diagramchoice{background:none;color:var(--text);text-align:left;white-space:normal;overflow-wrap:anywhere;border-radius:var(--r2);padding:12px var(--s3);font-size:16px;line-height:26px;font-weight:400}
-.diagramchoice:hover{background:var(--soft)}
-.diagramchoice.active{background:var(--tint);color:var(--deep);font-weight:600}
-.charttitle{overflow-wrap:anywhere}.panel .charttitle{margin:0}
-.chartcontrols{display:flex;gap:var(--s1);align-items:center;flex-wrap:wrap}
-.chartcontrols .btn{background:var(--soft)}.chartcontrols .btn:hover{background:var(--tint)}
-.chartcontrols .sub{min-width:44px;text-align:center}
-.canvas{background:var(--soft);border-radius:var(--r2);overflow:auto;max-height:70vh;margin:var(--s3) 0;padding:var(--s4)}
-.canvas img{width:100%;height:auto;display:block;min-width:0;max-width:none}
-.diagram-panel.expanded{position:fixed;z-index:9;inset:16px;max-width:none;overflow:auto;background:#fff;padding:var(--s4);border-radius:var(--r3);box-shadow:0 0 0 40px color-mix(in srgb,var(--veil) 70%,transparent)}
-.diagram-panel.expanded .canvas{max-height:calc(100vh - 220px)}
-
 /* files */
-.files{width:100%;border-collapse:separate;border-spacing:0 var(--s2);table-layout:fixed}
-.files th{font-size:14px;line-height:22px;font-weight:400;text-align:left;color:var(--muted);padding:var(--s2) var(--s4) 0}
-.files td{background:var(--soft);padding:var(--s3) var(--s4);vertical-align:top;overflow-wrap:anywhere}
-.files td:first-child{border-radius:var(--r2) 0 0 var(--r2)}.files td:last-child{border-radius:0 var(--r2) var(--r2) 0}
-.files th:first-child,.files td:first-child{width:36%}
-.files code.path{line-height:26px}.files .evidence{margin-top:0}
+.files{width:100%;border-collapse:collapse}
+.files th{font-size:14px;line-height:22px;font-weight:400;text-align:left;color:var(--muted);padding:0 var(--s4) var(--s2) 0}
+.files td{border-top:1px solid var(--tint);padding:12px var(--s4) 12px 0;vertical-align:top;overflow-wrap:anywhere}
+.files th:first-child{width:36%}.files th:nth-child(2){width:18%}
+.files th:last-child,.files td:last-child{padding-right:0}
+.files code{font-size:14px;line-height:26px;color:var(--muted)}.files code b{font-weight:600;color:var(--accent)}
+.files .evidence{margin-top:0}
+.searchrow{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2) var(--s3);margin-bottom:var(--s4)}
 
 /* notes */
 .noteline{white-space:pre-wrap;overflow-wrap:anywhere;min-height:var(--s2);max-width:44em}
-.noteheading{font-weight:600;font-size:20px;line-height:28px;margin:var(--s5) 0 var(--s2)}
+.noteentry{display:grid;grid-template-columns:128px minmax(0,1fr);gap:var(--s1) var(--s4);border-top:1px solid var(--tint);padding:var(--s4) 0}
+.noteentry time{color:var(--muted);font-size:14px;line-height:28px}
+.noteentry code{font-size:14px;background:var(--soft);border-radius:var(--r1);padding:2px 6px}
+.noteheading{font-weight:600;font-size:20px;line-height:28px;margin:var(--s4) 0 var(--s2)}
 .noteheading:first-child{margin-top:0}
 .notebullet{margin-left:20px;position:relative}
 .notebullet+.notebullet{margin-top:var(--s1)}
 .notebullet:before{content:"";position:absolute;left:-18px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--bullet)}
 
 /* history */
-.timeline{display:grid;gap:var(--s2)}
-.historyitem{background:var(--soft);border-radius:var(--r2);padding:var(--s3) var(--s4);display:flex;justify-content:space-between;gap:var(--s3);align-items:center}
+.timeline{display:grid;gap:var(--s1);margin:var(--s2) -12px -12px;max-height:70vh;overflow:auto;position:relative;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
+.snap{display:block;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:10px 12px;transition:background .15s}
+.snap:hover{background:var(--hover)}.snap.active{background:var(--tint)}
+.snap b{font-weight:600}.snap .row{gap:var(--s2)}
 .changes{overflow-wrap:anywhere;background:var(--soft);border-radius:var(--r2);padding:var(--s4)}
 .changes h2{margin:0}.changes .sub{margin-top:var(--s1)}
 .changes .tag{background:#fff}
@@ -140,9 +134,13 @@ aside{padding:var(--s2) 12px var(--s4);position:sticky;top:72px;height:calc(100v
 .empty{padding:var(--s5);text-align:center;color:var(--muted);background:var(--soft);border-radius:var(--r2)}
 .notice{color:var(--warntext);border-radius:var(--r2);background:var(--warn);padding:12px 12px 12px var(--s4);margin-bottom:var(--s4);display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
 .notice .btn{background:#fff;color:inherit}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s5);background:var(--soft);border-radius:var(--r2);padding:20px var(--s4)}
+.meta{display:grid;gap:12px;font-size:14px;line-height:22px}
 .meta>div{overflow-wrap:anywhere}.meta dt{font-size:14px;line-height:22px;color:var(--muted)}
+.side .changes{padding:20px}.side .changes h2{font-size:16px;line-height:26px}.side .changes .desc{font-size:14px;line-height:22px}
+.side .changes.section{margin-bottom:0}.cols .section:last-child{margin-bottom:0}
 .hidden{display:none!important}
+
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.versions{order:-1}.versions .timeline{max-height:240px}}
 
 @media(max-width:850px){
 header{height:64px;padding:0 20px}
@@ -152,31 +150,41 @@ aside{top:64px;height:auto;z-index:4;padding:0 var(--s2) var(--s2);background:va
 .nav button{justify-content:center;padding:9px 4px}
 .nav button svg,.nav button span,.sideinfo,.headmeta .headname{display:none}
 .main{margin:0;border-radius:var(--r3) var(--r3) 0 0;padding-top:var(--s5)}
-.diagramgrid{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
-.diagrammenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.canvas{padding:var(--s3)}
 }
 @media(max-width:600px){
 .kpi{padding:var(--s1) 14px}
-.finding{grid-template-columns:minmax(0,1fr);padding:var(--s3) 20px}.finding>.row{grid-row:auto;flex-direction:row;align-items:center;margin-bottom:var(--s1)}.finding>.evidence{grid-column:1}
-.meta{grid-template-columns:minmax(0,1fr)}
-.files td,.files th{padding-left:var(--s3);padding-right:var(--s3)}
-.historyitem{align-items:flex-start;flex-direction:column}
+.files,.files tbody,.files tr,.files td{display:block}.files thead{display:none}
+.files tr{border-top:1px solid var(--tint);padding:12px 0}.files td{border:0;padding:0}
+.noteentry{grid-template-columns:minmax(0,1fr)}
 .changes{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* diagram page: choices on top, picture gets the full width */
-.diagramgrid{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
-.diagrammenu{display:flex;flex-direction:row;flex-wrap:wrap;gap:var(--s2)}
-.diagramchoice{background:var(--soft);border-radius:var(--full);padding:7px var(--s3);font-size:14px;line-height:22px}
+/* diagram page: fills the window, whole picture on the left, text on the right */
+.main.fit{display:flex;flex-direction:column;padding:var(--s4) var(--s4) var(--s3)}
+.main.fit>*{max-width:none;flex:none}
+.main.fit>.foot{margin-top:12px}
+.main.fit>.diagram-panel{flex:1 0 400px;min-height:0}
+.srtitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.diagrammenu{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-bottom:var(--s3)}
+.menurow{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.diagramchoice{display:inline-flex;align-items:center;background:var(--soft);color:var(--text);text-align:left;white-space:normal;overflow-wrap:anywhere;font-weight:400}
+.diagramchoice:hover{background:var(--tint)}
+.diagramchoice.active{background:var(--tint);color:var(--deep);font-weight:600}
 .diagramchoice .fact{display:none}.diagramchoice .status{margin-left:var(--s2);padding-top:0;padding-bottom:0}
-.diagramchoice{display:inline-flex;align-items:center}
-.canvas.live{padding:0;max-height:none;overflow:hidden;position:relative}
-.drag{overflow:auto;max-height:76vh;padding:var(--s5);display:flex;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent;border-radius:var(--r2)}
+.diagram-panel{display:grid;grid-template-columns:minmax(0,1fr) clamp(208px,26%,320px);grid-template-rows:minmax(0,1fr);gap:var(--s4)}
+.stage{display:flex;flex-direction:column;gap:var(--s2);min-width:0;min-height:0}
+.diagramside{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
+.charttitle{overflow-wrap:anywhere}.panel .charttitle{margin:0}
+.chartcontrols{display:flex;gap:var(--s1);align-items:center;flex-wrap:wrap}
+.chartcontrols .btn{background:var(--soft)}.chartcontrols .btn:hover{background:var(--tint)}
+.chartcontrols .sub{min-width:44px;text-align:center}
+.canvas{flex:1;min-height:0;background:var(--soft);border-radius:var(--r2);overflow:hidden;position:relative}
+.diagram-panel.expanded{position:fixed;z-index:9;inset:16px;background:#fff;padding:var(--s4);border-radius:var(--r3);box-shadow:0 0 0 40px color-mix(in srgb,var(--veil) 70%,transparent)}
+.drag{position:absolute;inset:0;overflow:auto;padding:20px;display:flex;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent;border-radius:var(--r2)}
+.drag>svg,.drag>img{flex:none;margin:auto;display:block;max-width:none!important}
+.drag>.empty{margin:auto}
 .drag.moving{cursor:grabbing;user-select:none}
-.drag svg{flex:none;margin:auto;display:block;max-width:none!important}
-.canvas{margin-bottom:12px}
 .drag svg text{fill:var(--text)}
 .drag .node rect,.drag .node path{stroke:none}
 .drag .node rect{rx:16px;ry:16px;fill:var(--tint)}
@@ -193,8 +201,6 @@ aside{top:64px;height:auto;z-index:4;padding:0 var(--s2) var(--s2);background:va
 .drag .node polygon{fill:#fff;stroke:var(--line);stroke-width:2px;stroke-linejoin:round}
 .drag .node.deep rect{stroke:var(--line);stroke-width:2px}
 .drag .cluster rect{fill:#fff;stroke:none;rx:20px;ry:20px}.drag .cluster text{fill:var(--muted);font-size:14px}
-.menurow{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;width:100%}.menurow>.sub{width:32px}
-.nodeinfo>.nodeactions{flex:none}
 .nodeactions{display:flex;gap:var(--s2);flex-wrap:wrap}.nodeinfo .nodeactions .go{background:var(--accent);color:#fff}
 .back{margin-bottom:var(--s3)}
 .drag .erDiagram .node{clip-path:inset(0 round 16px)}
@@ -211,16 +217,21 @@ aside{top:64px;height:auto;z-index:4;padding:0 var(--s2) var(--s2);background:va
 .drag .node[data-node]:hover rect{fill:var(--tint2)}.drag .node.main[data-node]:hover rect{fill:var(--deep)}.drag .node.warn[data-node]:hover rect{fill:#ffe7a8}.drag .node.ext[data-node]:hover rect{fill:var(--soft)}
 .drag .node[data-node]:focus-visible rect,.drag .node[data-node]:focus-visible polygon,.drag .node.picked polygon,.drag .node.picked rect{stroke:var(--accent);stroke-width:2.5px;stroke-dasharray:none}
 .drag .node.main.picked rect{stroke:var(--focus);stroke-width:4px}
-.nodeinfo{background:var(--tint);border-radius:var(--r2);padding:20px var(--s4);margin:var(--s3) 0;display:flex;gap:var(--s3);align-items:flex-start}
-.nodeinfo>div{flex:1;min-width:0}.nodeinfo .btn{background:#fff}
-.nodeinfo .desc{margin-top:0}
-.hint{color:var(--muted);font-size:14px;line-height:22px}
-.diagram-panel.expanded .drag{max-height:calc(100vh - 210px)}
-@media(max-width:850px){.drag{padding:var(--s3)}}
+.nodeinfo{background:var(--tint);border-radius:var(--r2);padding:var(--s3);margin-top:var(--s3)}
+.nodeinfo .btn{background:#fff}.nodeinfo .nodeactions{margin-top:12px}
+.hint{color:var(--muted);font-size:14px;line-height:22px;margin-top:12px}
+@media(max-width:850px){.main.fit{min-height:calc(100vh - 116px);padding:var(--s3) 20px}.diagram-panel{gap:var(--s3)}}
+@media(max-width:600px){
+.main.fit>.diagram-panel{flex:none}
+.diagram-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+.canvas{flex:none;height:56vh}
+.diagram-panel.expanded{grid-template-rows:minmax(0,1fr) auto;padding:var(--s3)}
+.diagram-panel.expanded .canvas{flex:1;height:auto}.diagram-panel.expanded .diagramside{max-height:32vh}
+}
 </style>
 </head>
 <body>
-<header><div class="mark">P</div><div><div class="brand">Project Insight</div><div class="version">v0.4.0 · 離線報告</div></div><div class="headmeta"><span class="headname sub" id="headName"></span><button class="btn" id="returnLatest">最新版本</button></div></header>
+<header><div class="mark">P</div><div><div class="brand">Project Insight</div><div class="version">v0.4.1 · 離線報告</div></div><div class="headmeta"><span class="headname sub" id="headName"></span><button class="btn" id="returnLatest">最新版本</button></div></header>
 <div class="shell">
 <aside><nav class="nav" id="nav" aria-label="報告頁面"></nav><div class="sideinfo" id="sideinfo"></div></aside>
 <main class="main" id="main"><noscript>請啟用 JavaScript 才能瀏覽這份離線報告。</noscript></main>
@@ -246,66 +257,106 @@ function head(title,description){return add(el("div",null,"pagehead"),add(el("di
 function setPage(p){page=p;render();window.scrollTo(0,0)}
 function setSnapshot(id,target="overview"){active=byId(id)||byId(data.current_id);diagramIndex=0;findingFilter="all";fileFilter="";setPage(target)}
 function controlSelect(items,selected,fn){const s=el("select",null,"select");for(const item of items){const option=el("option",item[1]);option.value=item[0];s.append(option)}s.value=selected;s.onchange=()=>fn(s.value);return s}
-function overview(s){const m=s.model,a=m.analysis;main.append(head(m.name,"目前程式碼的結構、用途與 AI 理解"));
+const reviewStates=["conflict","unknown","inference"];
+function overview(s){const m=s.model,a=m.analysis;
+ const top=head(m.name,m.summary);if(m.tech_stack.length)top.append(add(el("div",null,"tags"),...m.tech_stack.map(t=>el("span",t,"tag"))));main.append(top);
  const stats=el("div",null,"kpis");
- for(const [num,label,target,filter] of [[m.diagrams.length,"圖形","diagrams","all"],[m.files.length,"已檢視文件","files","all"],[m.findings.filter(f=>["unknown","conflict","inference"].includes(f.status)).length,"待確認事項","overview","review"]]){
+ for(const [num,label,target,filter] of [[m.findings.filter(f=>reviewStates.includes(f.status)).length,"待確認事項","overview","review"],[m.diagrams.length,"圖形","diagrams","all"],[m.files.length,"已檢視文件","files","all"]]){
   const b=button("",()=>{findingFilter=filter;setPage(target)},"kpi"+(filter==="review"&&num>0?" review":""));add(b,el("span",num,"num"),el("span",label,"sub"));stats.append(b);
- }main.append(stats);
- const panel=el("section",null,"panel section");add(panel,el("h2","整體理解"),el("p",m.summary,"desc"));
- if(m.tech_stack.length){const tags=el("div",null,"tags");m.tech_stack.forEach(t=>add(tags,el("span",t,"tag")));panel.append(tags)}
- panel.append(add(el("div",null,"scope"),el("h3","分析範圍"),el("p",a.scope,"desc")));main.append(panel);if(s.git&&(s.git.base||s.git.warnings.length))gitChanges(s,true);
- const findings=el("section",null,"panel section"), heading=add(el("div",null,"row between heading-gap"),el("h2","理解與驗證"),controlSelect([["all","全部"],["review","待確認 / 衝突 / 推測"],...Object.entries(labels)],findingFilter,v=>{findingFilter=v;render()}));findings.append(heading);
- const list=m.findings.filter(f=>findingFilter==="all"||(findingFilter==="review"?["unknown","conflict","inference"].includes(f.status):f.status===findingFilter));
+ }
+ const findings=el("section",null,"panel"), heading=add(el("div",null,"row between heading-gap"),el("h2","理解與驗證"),controlSelect([["all","全部"],["review","待確認 / 衝突 / 推測"],...Object.entries(labels)],findingFilter,v=>{findingFilter=v;render()}));findings.append(heading);
+ // What still needs a person comes first; the agent's own order is kept within each status.
+ const order=[...reviewStates,"intent","fact"], list=m.findings.filter(f=>findingFilter==="all"||(findingFilter==="review"?reviewStates.includes(f.status):f.status===findingFilter)).sort((x,y)=>order.indexOf(x.status)-order.indexOf(y.status));
  if(!list.length)findings.append(empty("沒有符合條件的分析項目。"));
- for(const f of list){const item=el("article",null,"finding");add(item,add(el("div",null,"row between"),el("h3",f.title),badge(f.status)),el("p",f.description,"desc"),evidence(f.evidence));findings.append(item)}
- main.append(findings);
- const meta=el("div",null,"meta");for(const [k,v] of [["分析時間",pretty(a.timestamp)],["分析工具",a.agent],["Git commit",a.commit||"無 / 未知"],["工作區",a.dirty===null?"未知或非 Git 專案":a.dirty?"存在未提交變更":"無未提交變更"]])meta.append(add(el("div"),el("dt",k),el("dd",v)));
- main.append(add(el("section",null,"panel section"),el("h2","分析資訊"),meta));
+ for(const f of list)findings.append(add(el("article",null,"finding"),add(el("div",null,"row between"),el("h3",f.title),badge(f.status)),el("p",f.description,"desc"),evidence(f.evidence)));
+ const side=el("div",null,"side"), card=(title,body)=>add(el("section",null,"card"),el("h2",title),body);
+ if(s.git&&(s.git.base||s.git.warnings.length))gitChanges(s,true,side);
+ const meta=el("dl",null,"meta");for(const [k,v] of [["分析時間",pretty(a.timestamp)],["分析工具",a.agent],["Git commit",a.commit||"無 / 未知"],["工作區",a.dirty===null?"未知或非 Git 專案":a.dirty?"存在未提交變更":"無未提交變更"]])meta.append(add(el("div"),el("dt",k),el("dd",v)));
+ add(side,card("分析範圍",el("p",a.scope,"desc")),card("分析資訊",meta));
+ main.append(stats,add(el("div",null,"cols"),findings,side));
 }
 let drawCount=0;
 const tone=name=>getComputedStyle(document.documentElement).getPropertyValue("--"+name).trim();
-async function drawLive(d,code,canvas,info,ready){await null;
- const box=el("div",null,"drag");box.tabIndex=0;box.setAttribute("aria-label",d.title);canvas.append(box);
+// Puts a picture in the canvas. It is shown whole until the reader zooms, and again after a resize.
+function viewer(canvas,box,zoomText,wide){
+ let pic=null,w=1,h=1,zoom=100,auto=true,moved=false,start=null;
+ const fitted=()=>{const p=parseFloat(getComputedStyle(box).paddingTop)*2;return Math.max(5,Math.floor(Math.min(1,(canvas.clientWidth-p)/w,(canvas.clientHeight-p)/h)*100))};
+ const apply=z=>{if(!pic)return;const x=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth,y=(box.scrollTop+box.clientHeight/2)/box.scrollHeight;zoom=z;pic.style.width=w*z/100+"px";pic.style.height=h*z/100+"px";zoomText.textContent=z+"%";box.scrollLeft=x*box.scrollWidth-box.clientWidth/2;box.scrollTop=y*box.scrollHeight-box.clientHeight/2;const over=box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1;wide.hidden=!over&&z>=70;wide.textContent=over?"圖比畫面大，按住拖動可以看其他部分。":"圖已縮小以完整顯示，按「原始大小」可以看清文字。"};
+ const fit=()=>{auto=true;apply(fitted())};
+ const set=z=>{auto=false;apply(Math.max(Math.min(25,fitted()),Math.min(300,z)))};
+ new ResizeObserver(()=>{if(auto)fit()}).observe(canvas);
+ box.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button===0){start=[e.clientX,e.clientY,box.scrollLeft,box.scrollTop];moved=false}});
+ box.addEventListener("pointermove",e=>{if(!start)return;const x=e.clientX-start[0],y=e.clientY-start[1];if(!moved&&Math.hypot(x,y)<5)return;moved=true;box.classList.add("moving");box.scrollLeft=start[2]-x;box.scrollTop=start[3]-y});
+ for(const n of ["pointerup","pointerleave"])box.addEventListener(n,()=>{start=null;box.classList.remove("moving")});
+ return {mount(node,width,height){pic=node;w=width||900;h=height||600;fit()},fit,set,step:d=>set(d>0?Math.floor(zoom/25)*25+25:Math.ceil(zoom/25)*25-25),dragged:()=>moved};
+}
+async function drawLive(d,code,box,view,info){await null;
  try{
   mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"base",htmlLabels:false,flowchart:{htmlLabels:false,curve:"basis",nodeSpacing:36,rankSpacing:46,padding:18},sequence:{mirrorActors:false,actorMargin:56,messageMargin:40,height:56},themeVariables:{fontFamily:getComputedStyle(document.body).fontFamily,fontSize:"16px",primaryColor:tone("tint"),primaryBorderColor:tone("tint"),primaryTextColor:tone("text"),lineColor:tone("line"),edgeLabelBackground:tone("soft"),actorBorder:tone("tint"),signalColor:tone("line"),signalTextColor:tone("text"),labelBoxBkgColor:tone("tint"),labelBoxBorderColor:tone("faint"),noteBkgColor:"#fff1cc",noteBorderColor:"#fff1cc",noteTextColor:"#6b4a00",rowOdd:"#ffffff",rowEven:"#ffffff"}});
   const {svg}=await mermaid.render("live"+(++drawCount),code);
   box.innerHTML=svg;
  }catch(error){box.replaceChildren(empty("這張圖的語法有誤，無法顯示。請讓 Agent 檢查 "+d.file));return}
- const wide=el("p","圖比畫面大，按住拖動可以看其他部分。","hint");wide.hidden=true;info.before(wide);
- const pic=box.querySelector("svg"),w=pic.viewBox.baseVal.width,h=pic.viewBox.baseVal.height;
- ready(k=>{pic.style.width=w*k+"px";pic.style.height=h*k+"px";wide.hidden=box.scrollWidth<=box.clientWidth+1&&box.scrollHeight<=box.clientHeight+1});
+ const pic=box.querySelector("svg");view.mount(pic,pic.viewBox.baseVal.width,pic.viewBox.baseVal.height);
  const notes=d.nodes||{};
  const targetOf=n=>n.diagram?active.state.model.diagrams.findIndex(x=>x.file===n.diagram):-1;
- const show=(id,node)=>{box.querySelectorAll(".picked").forEach(n=>n.classList.remove("picked"));info.replaceChildren();if(!id)return;node.classList.add("picked");const n=notes[id],panel=el("div",null,"nodeinfo");add(panel,add(el("div"),el("h3",n.title),el("p",n.description,"desc"),evidence(n.evidence)),add(el("div",null,"nodeactions"),targetOf(n)>=0?button("看內部細節",()=>{diagramIndex=targetOf(n);render();window.scrollTo(0,0)},"btn go"):null,button("關閉",()=>{show(null);node.focus()})));info.append(panel);panel.scrollIntoView({block:"nearest"})};
+ const hint=el("p",null,"hint");
+ const show=(id,node)=>{box.querySelectorAll(".picked").forEach(n=>n.classList.remove("picked"));info.replaceChildren();if(!id){info.append(hint);return}node.classList.add("picked");const n=notes[id],panel=el("div",null,"nodeinfo");add(panel,el("h3",n.title),el("p",n.description,"desc"),evidence(n.evidence),add(el("div",null,"nodeactions"),targetOf(n)>=0?button("看內部細節",()=>{diagramIndex=targetOf(n);render();window.scrollTo(0,0)},"btn go"):null,button("關閉",()=>{show(null);node.focus()})));info.append(panel);panel.scrollIntoView({block:"nearest"})};
  let count=0,deep=0;
- box.querySelectorAll(".node[data-id]").forEach(node=>{const id=node.dataset.id;if(!Object.hasOwn(notes,id))return;count++;if(targetOf(notes[id])>=0){deep++;node.classList.add("deep")}node.dataset.node=id;node.setAttribute("tabindex","0");node.setAttribute("role","button");node.setAttribute("aria-label","查看說明："+notes[id].title);node.addEventListener("click",()=>{if(!moved)show(id,node)});node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(id,node)}})});
- if(count)info.append(el("p",deep?"點方框可以查看說明，有外框的還能進去看內部細節。":"點方框可以查看說明。","hint"));
- let start=null,moved=false;
- box.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button===0){start=[e.clientX,e.clientY,box.scrollLeft,box.scrollTop];moved=false}});
- box.addEventListener("pointermove",e=>{if(!start)return;const x=e.clientX-start[0],y=e.clientY-start[1];if(!moved&&Math.hypot(x,y)<5)return;moved=true;box.classList.add("moving");box.scrollLeft=start[2]-x;box.scrollTop=start[3]-y});
- for(const n of ["pointerup","pointerleave"])box.addEventListener(n,()=>{start=null;box.classList.remove("moving")});
+ box.querySelectorAll(".node[data-id]").forEach(node=>{const id=node.dataset.id;if(!Object.hasOwn(notes,id))return;count++;if(targetOf(notes[id])>=0){deep++;node.classList.add("deep")}node.dataset.node=id;node.setAttribute("tabindex","0");node.setAttribute("role","button");node.setAttribute("aria-label","查看說明："+notes[id].title);node.addEventListener("click",()=>{if(!view.dragged())show(id,node)});node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(id,node)}})});
+ if(count){hint.textContent=deep?"點方框可以查看說明，有外框的還能進去看內部細節。":"點方框可以查看說明。";info.append(hint)}
 }
-function diagrams(s){const ds=s.model.diagrams;main.append(head("圖形","所有架構、資料關係、流程及其他視角"));if(!ds.length){main.append(empty("此分析沒有圖形；請查看概覽中的分析範圍與限制。"));return}
+// SVG files often carry only a viewBox, so read their size from it.
+function imageSize(src,img){if(src.startsWith("data:image/svg")){const root=new DOMParser().parseFromString(atob(src.split(",")[1]),"image/svg+xml").documentElement,v=(root.getAttribute("viewBox")||"").trim().split(/[\s,]+/).map(Number);if(v[2]>0&&v[3]>0)return [v[2],v[3]]}return [img.naturalWidth,img.naturalHeight]}
+function diagrams(s){const ds=s.model.diagrams;if(!ds.length){main.append(head("圖形","所有架構、資料關係、流程及其他視角"),empty("此分析沒有圖形；請查看概覽中的分析範圍與限制。"));return}
+ main.classList.add("fit");main.append(el("h1","圖形","srtitle"));
  diagramIndex=Math.min(diagramIndex,ds.length-1);const d=ds[diagramIndex], menu=el("div",null,"diagrammenu");
  const parentOf=file=>ds.findIndex(x=>Object.values(x.nodes||{}).some(n=>n.diagram===file));
  const rows={top:el("div",null,"menurow"),deep:el("div",null,"menurow")};
  if(ds.some(x=>parentOf(x.file)>=0)){rows.top.append(el("span","總覽","sub"));rows.deep.append(el("span","深入","sub"));menu.append(rows.top,rows.deep)}else menu.append(rows.top);
  ds.forEach((x,i)=>{const b=button("",()=>{diagramIndex=i;render()},"btn diagramchoice"+(i===diagramIndex?" active":""));add(b,el("div",x.title),badge(x.status));rows[parentOf(x.file)>=0?"deep":"top"].append(b)});
- const detail=el("section",null,"panel diagram-panel"), controls=el("div",null,"chartcontrols"), canvas=el("div",null,"canvas"), img=el("img");let zoom=100;
- const zoomText=el("span","100%","sub");
- let setZoom=z=>{zoom=Math.max(25,Math.min(300,z));img.style.width=zoom+"%";zoomText.textContent=zoom+"%"};
- const expand=button("全螢幕",()=>{detail.classList.toggle("expanded");expand.textContent=detail.classList.contains("expanded")?"關閉全螢幕":"全螢幕"});
- add(controls,button("−",()=>setZoom(zoom-25)),zoomText,button("+",()=>setZoom(zoom+25)),button("適合畫面",()=>setZoom(live&&detail.fit?detail.fit():100)),expand);
- const src=s.images[d.file], info=el("div"), live=src&&typeof src==="object"&&typeof src.mermaid==="string";
- if(live){canvas.classList.add("live");drawLive(d,src.mermaid,canvas,info,fn=>{setZoom=z=>{zoom=Math.max(25,Math.min(300,z));fn(zoom/100);zoomText.textContent=zoom+"%"};setZoom(Math.max(80,detail.fit()))})}
- else if(typeof src==="string"&&/^data:image\/(svg\+xml|png);base64,/.test(src)){img.src=src;img.alt=d.title;canvas.append(img)}else canvas.append(empty("圖形資料遺失"));
- const parent=parentOf(d.file);if(parent>=0)detail.append(button("← 回到「"+ds[parent].title+"」",()=>{diagramIndex=parent;render()},"btn back"));
- add(detail,add(el("div",null,"row between"),add(el("div"),el("h2",d.title,"charttitle"),badge(d.status)),controls),el("p",d.description,"desc"),evidence(d.evidence),canvas,info);if(live)detail.fit=()=>{const b=canvas.querySelector(".drag"),g=b&&b.querySelector("svg");if(!g)return 100;const v=g.viewBox.baseVal,p=parseFloat(getComputedStyle(b).paddingTop)*2,top=parseFloat(getComputedStyle(b).maxHeight);return Math.floor(Math.min(1,(b.clientWidth-p)/v.width,(top-p)/v.height)*100)};
- main.append(add(el("div",null,"diagramgrid"),menu,detail));
+ const detail=el("section",null,"panel diagram-panel"), stage=el("div",null,"stage"), side=el("div",null,"diagramside"), canvas=el("div",null,"canvas"), box=el("div",null,"drag"), controls=el("div",null,"chartcontrols"), info=el("div");
+ const zoomText=el("span","100%","sub"), wide=el("p",null,"hint");wide.hidden=true;
+ box.tabIndex=0;box.setAttribute("aria-label",d.title);canvas.append(box);
+ const view=viewer(canvas,box,zoomText,wide);
+ const expand=button("全螢幕",()=>{expand.textContent=detail.classList.toggle("expanded")?"關閉全螢幕":"全螢幕"},"btn expand");
+ const minus=button("−",()=>view.step(-1)), plus=button("+",()=>view.step(1));minus.setAttribute("aria-label","縮小");plus.setAttribute("aria-label","放大");
+ add(controls,minus,zoomText,plus,button("完整顯示",view.fit),button("原始大小",()=>view.set(100)),expand);
+ const parent=parentOf(d.file);if(parent>=0)side.append(button("← 回到「"+ds[parent].title+"」",()=>{diagramIndex=parent;render()},"btn back"));
+ add(side,el("h2",d.title,"charttitle"),badge(d.status),el("p",d.description,"desc"),evidence(d.evidence),info,wide);
+ add(detail,add(stage,canvas,controls),side);main.append(menu,detail);
+ const src=s.images[d.file];
+ if(src&&typeof src==="object"&&typeof src.mermaid==="string")drawLive(d,src.mermaid,box,view,info);
+ else if(typeof src==="string"&&/^data:image\/(svg\+xml|png);base64,/.test(src)){const img=el("img");img.alt=d.title;img.draggable=false;img.onload=()=>view.mount(img,...imageSize(src,img));img.src=src;box.append(img)}
+ else box.append(empty("圖形資料遺失"));
 }
-function files(s){main.append(head("文件","本次分析中已檢視的檔案與模組"));const panel=el("section",null,"panel"), input=el("input",null,"search");input.type="search";input.placeholder="搜尋檔案路徑或用途…";input.value=fileFilter;input.setAttribute("aria-label","搜尋文件");const container=el("div");function display(){container.replaceChildren();const q=fileFilter.toLocaleLowerCase(), rows=s.model.files.filter(f=>(f.path+" "+f.purpose+" "+f.evidence.join(" ")).toLocaleLowerCase().includes(q));if(!rows.length){container.append(empty("沒有符合條件的文件。"));return}const table=el("table",null,"files"),thead=el("thead"),body=el("tbody");thead.append(add(el("tr"),el("th","檔案路徑"),el("th","用途與代碼依據")));for(const f of rows){body.append(add(el("tr"),add(el("td"),el("code",f.path,"path")),add(el("td"),el("div",f.purpose),evidence(f.evidence))))}add(table,thead,body);container.append(table)}input.addEventListener("input",()=>{fileFilter=input.value;display()});add(panel,add(el("div",null,"heading-gap"),input),container);display();main.append(panel)}
-function notes(s){main.append(head("記錄","保留與專案理解有關的討論、決策與人工修正"));if(!s.notes.trim()){main.append(empty("尚未記錄討論。可請 Claude Code 或 Codex「將剛才的討論記錄到 Project Insight」。"));return}const panel=el("section",null,"panel");for(const line of s.notes.split("\n")){let match=line.match(/^#{1,6}\s+(.+)$/);if(match){panel.append(el("div",match[1],"noteheading"));continue}match=line.match(/^\s*[-*]\s+(.+)$/);panel.append(el("div",match?match[1]:line,match?"noteline notebullet":"noteline"))}main.append(panel)}
-function gitChanges(s,brief){
+function files(s){main.append(head("文件","本次分析中已檢視的檔案與模組"));
+ const panel=el("section",null,"panel"), input=el("input",null,"search"), count=el("span",null,"sub"), container=el("div");
+ input.type="search";input.placeholder="搜尋檔案路徑或用途…";input.value=fileFilter;input.setAttribute("aria-label","搜尋文件");count.setAttribute("role","status");
+ function display(){container.replaceChildren();const all=s.model.files, q=fileFilter.toLocaleLowerCase(), rows=all.filter(f=>(f.path+" "+f.purpose+" "+f.evidence.join(" ")).toLocaleLowerCase().includes(q));
+  count.textContent=(rows.length===all.length?"":rows.length+" / ")+all.length+" 個檔案";
+  if(!rows.length){container.append(empty("沒有符合條件的文件。"));return}
+  const body=el("tbody");
+  for(const f of rows){
+   // Evidence in the file itself only adds line numbers; anything else is shown in full.
+   const own=f.evidence.filter(e=>e.startsWith(f.path+":")).map(e=>e.slice(f.path.length+1)), other=f.evidence.filter(e=>e!==f.path&&!e.startsWith(f.path+":")), cutAt=f.path.lastIndexOf("/")+1;
+   body.append(add(el("tr"),add(el("td"),add(el("code",f.path.slice(0,cutAt)),el("b",f.path.slice(cutAt)))),add(el("td"),own.length?el("code",own.join(", ")):null),add(el("td"),el("div",f.purpose),evidence(other))));
+  }
+  container.append(add(el("table",null,"files"),add(el("thead"),add(el("tr"),el("th","檔案"),el("th","行號"),el("th","用途"))),body))}
+ input.addEventListener("input",()=>{fileFilter=input.value;display()});add(panel,add(el("div",null,"searchrow"),input,count),container);display();main.append(panel)}
+// Notes stay plain text apart from **bold** and `code`.
+function inline(node,text){for(const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/)){if(/^\*\*[^*]+\*\*$/.test(part))node.append(el("strong",part.slice(2,-2)));else if(/^`[^`]+`$/.test(part))node.append(el("code",part.slice(1,-1)));else if(part)node.append(part)}return node}
+function notes(s){main.append(head("記錄","保留與專案理解有關的討論、決策與人工修正"));
+ if(!s.notes.trim()){main.append(empty("尚未記錄討論。可請 Claude Code 或 Codex「將剛才的討論記錄到 Project Insight」。"));return}
+ const entries=[{date:"",lines:[]}];
+ for(const line of s.notes.split("\n")){const m=line.match(/^#{1,6}\s+(\d{4}-\d{2}-\d{2})(?!\d)[\s—–:：·-]*(.*)$/);if(m)entries.push({date:m[1],title:m[2],lines:[]});else entries[entries.length-1].lines.push(line)}
+ const panel=el("section",null,"panel"), dated=entries.slice(1).reverse().sort((x,y)=>y.date.localeCompare(x.date));
+ // Newest first. Text before the first dated heading stays on top.
+ for(const entry of [entries[0],...dated]){
+  const body=el("div");if(entry.title)body.append(inline(el("h2",null,"noteheading"),entry.title));
+  for(const line of entry.lines.join("\n").trim().split("\n")){let match=line.match(/^#{1,6}\s+(.+)$/);if(match){body.append(inline(el("h3",null,"noteheading"),match[1]));continue}match=line.match(/^\s*[-*]\s+(.+)$/);body.append(inline(el("div",null,match?"noteline notebullet":"noteline"),match?match[1]:line))}
+  if(entry.date)panel.append(add(el("article",null,"noteentry"),el("time",entry.date),body));else if(entry.lines.join("").trim())panel.append(add(el("div",null,"section"),body));
+ }main.append(panel)}
+function gitChanges(s,brief,parent){
  const g=s.git;if(!g)return;
  const panel=el("section",null,"panel section changes");
  const summary=el("div",null,"row between");
@@ -343,15 +394,21 @@ function gitChanges(s,brief){
    for(const c of g.commits)add(entries,add(el("div",null,"row"),el("span",c.date,"sub"),el("code",c.sha,"path")));
    add(panel,add(details,entries));
  }
- main.append(panel);
+ parent.append(panel);
 }
 
-function history(){main.append(head("歷史","選擇任何快照，瀏覽當時的圖形、分析和記錄"));gitChanges(active.state,false);main.append(el("h2","報告快照","heading-gap"));const list=el("div",null,"timeline");for(const snap of [...data.snapshots].reverse()){const m=snap.state.model,a=m.analysis, current=snap.id===data.current_id;const text=add(el("div"),add(el("div",null,"row"),el("h3",pretty(snap.published_at)),current?el("span","最新","status fact"):null,snap.id===active.id?el("span","正在查看","status intent"):null),el("div",m.name+" · "+a.agent+" · "+(a.commit?a.commit.slice(0,10):"無 commit"),"sub"),el("div",m.diagrams.length+" 張圖形 · "+m.findings.length+" 項分析","sub"));list.append(add(el("article",null,"panel historyitem"),text,button("查看版本",()=>setSnapshot(snap.id))))}main.append(list)}
+function history(){main.append(head("歷史","選擇一個版本，查看當時的變更。其他分頁也會切換到同一個版本。"));
+ const left=el("div");if(active.state.git)gitChanges(active.state,false,left);else left.append(empty("這個版本沒有保存提交資料。"));
+ const list=el("div",null,"timeline");
+ for(const snap of [...data.snapshots].reverse()){const m=snap.state.model,a=m.analysis,on=snap.id===active.id,b=button("",()=>setSnapshot(snap.id,"history"),"snap"+(on?" active":""));if(on)b.setAttribute("aria-current","true");
+  add(b,add(el("div",null,"row between"),el("b",pretty(snap.published_at)),snap.id===data.current_id?el("span","最新","sub"):null),el("div",a.agent+" · "+(a.commit?a.commit.slice(0,10):"無 commit"),"sub"),el("div",m.diagrams.length+" 張圖形 · "+m.findings.length+" 項分析","sub"));list.append(b)}
+ main.append(add(el("div",null,"cols"),left,add(el("div",null,"side versions"),add(el("section",null,"card"),el("h2","報告版本"),list))));
+ const on=list.querySelector(".active");list.scrollTop=on.offsetTop-(list.clientHeight-on.offsetHeight)/2}
 function render(){const s=active.state,m=s.model,a=m.analysis;document.title=m.name+" · Project Insight";document.getElementById("headName").textContent=m.name;document.getElementById("returnLatest").disabled=active.id===data.current_id;document.getElementById("sideinfo").textContent="分析於 "+pretty(a.timestamp)+"\n"+(a.commit?"Commit "+a.commit.slice(0,10):"未記錄 Git commit");nav.replaceChildren();for(const [key,label] of menus){const b=button("",()=>setPage(key),"");if(page===key){b.classList.add("active");b.setAttribute("aria-current","page")}const icon=document.createElementNS("http://www.w3.org/2000/svg","svg");icon.setAttribute("viewBox","0 0 24 24");icon.setAttribute("fill","none");icon.setAttribute("stroke","currentColor");icon.setAttribute("stroke-width","1.6");icon.setAttribute("aria-hidden","true");icon.innerHTML=svgIcons[key];add(b,icon,el("div",label),key==="diagrams"?el("span",m.diagrams.length):key==="history"?el("span",data.snapshots.length):null);nav.append(b)}
- main.replaceChildren();if(active.id!==data.current_id)main.append(add(el("div",null,"notice"),el("div","正在查看歷史快照："+pretty(active.published_at)),button("回到最新",()=>setSnapshot(data.current_id,page))));
+ main.replaceChildren();main.classList.remove("fit");if(active.id!==data.current_id)main.append(add(el("div",null,"notice"),el("div","正在查看歷史快照："+pretty(active.published_at)),button("回到最新",()=>setSnapshot(data.current_id,page))));
  ({overview,diagrams,files,notes,history})[page](s);main.append(el("p","本地只讀快照 · 不代表完整或已執行的程式測試。","foot"))}
 document.getElementById("returnLatest").onclick=()=>setSnapshot(data.current_id,page);
-document.addEventListener("keydown",event=>{if(event.key==="Escape"){const x=document.querySelector(".diagram-panel.expanded");if(x){x.classList.remove("expanded");render()}}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){const x=document.querySelector(".diagram-panel.expanded");if(x)x.querySelector(".expand").click()}});
 render();
 </script>
 </body>

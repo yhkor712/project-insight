@@ -1,0 +1,270 @@
+{
+ "schema_version": 1,
+ "name": "水廠感測器監控平台（示例）",
+ "summary": "這是虛構的示例專案，用來展示報告的樣子。接收各廠區感測器透過 MQTT 送來的讀數，寫入 PostgreSQL，連續三次超標時寄信通知值班人員。管理後台提供即時數值與歷史查詢。目前是單機部署，接入、告警與查詢介面在同一個 Python 程序內執行。",
+ "analysis": {
+  "timestamp": "2026-12-29T15:00:00+08:00",
+  "agent": "Claude Code",
+  "commit": "9aaf850ee5427f2b7818a9353fd2160fcf8c5d54",
+  "dirty": false,
+  "scope": "虛構示例，檔案、行號與提交都不對應真實專案。已檢視 src/ 下全部模組、資料庫遷移與部署設定。未檢視前端編譯產物與閥門端韌體，相關描述標為尚未確認。"
+ },
+ "tech_stack": [
+  "Python 3.12",
+  "MQTT",
+  "PostgreSQL 16",
+  "FastAPI",
+  "Docker Compose"
+ ],
+ "findings": [
+  {
+   "title": "讀數寫入採逐筆提交",
+   "description": "每收到一筆訊息就開一次交易。感測器數量增加時，資料庫會先成為瓶頸。",
+   "status": "fact",
+   "evidence": [
+    "src/storage/writer.py:41-73",
+    "src/ingest/client.py:88"
+   ]
+  },
+  {
+   "title": "告警次數只存在記憶體",
+   "description": "服務重啟後 hits 會歸零，超標中的感測器要重新累積三次才會通知。",
+   "status": "fact",
+   "evidence": [
+    "src/alerts/engine.py:41-47"
+   ]
+  },
+  {
+   "title": "寄信失敗應重試",
+   "description": "設計文件要求重試三次，目前尚未實作。",
+   "status": "intent",
+   "evidence": [
+    "docs/alerts.md:12"
+   ]
+  },
+  {
+   "title": "權限判斷不一致",
+   "description": "文件寫明只有管理員能改門檻，但介面只檢查是否登入。",
+   "status": "conflict",
+   "evidence": [
+    "src/api/limits.py:22-31",
+    "docs/roles.md:8"
+   ]
+  },
+  {
+   "title": "閥門端程式的觸發方式",
+   "description": "在本專案找不到呼叫端，可能由另一個系統輪詢資料表。",
+   "status": "inference",
+   "evidence": []
+  },
+  {
+   "title": "備份策略",
+   "description": "部署設定沒有備份工作，需要向維運確認。",
+   "status": "unknown",
+   "evidence": []
+  }
+ ],
+ "diagrams": [
+  {
+   "title": "整體資料流",
+   "file": "diagrams/flow.mmd",
+   "description": "讀數如何從感測器走到告警與後台。",
+   "status": "fact",
+   "evidence": [
+    "src/server.py:12-42"
+   ],
+   "nodes": {
+    "I": {
+     "title": "感測器接入",
+     "description": "訂閱 sensors/+/reading，解析 JSON 後交給寫入模組。格式錯誤的訊息直接丟棄，只留一行日誌。",
+     "evidence": [
+      "src/ingest/client.py:60-88"
+     ]
+    },
+    "A": {
+     "title": "告警規則",
+     "description": "連續三次超標才通知，次數存在記憶體。",
+     "evidence": [
+      "src/alerts/engine.py:41-47"
+     ],
+     "diagram": "diagrams/alerts.mmd"
+    },
+    "S": {
+     "title": "感測器",
+     "description": "廠區現場的設備，不在本專案內。每 10 秒送出一筆讀數。",
+     "evidence": []
+    },
+    "P": {
+     "title": "查詢介面",
+     "description": "提供即時數值與歷史查詢。修改門檻的介面只檢查是否登入，與文件不一致。",
+     "evidence": [
+      "src/api/limits.py:22-31"
+     ]
+    },
+    "M": {
+     "title": "寄信通知",
+     "description": "寄給值班人員，逾時 5 秒，失敗不重試。",
+     "evidence": [
+      "src/alerts/mail.py:10-44"
+     ]
+    },
+    "F": {
+     "title": "閥門端程式",
+     "description": "在本專案找不到呼叫端，觸發方式尚未確認。",
+     "evidence": []
+    },
+    "W": {
+     "title": "資料寫入",
+     "description": "每筆讀數一次交易，逾時 5 秒。",
+     "evidence": [
+      "src/storage/writer.py:41-73"
+     ],
+     "diagram": "diagrams/seq.mmd"
+    }
+   }
+  },
+  {
+   "title": "資料表關係",
+   "file": "diagrams/er.mmd",
+   "description": "主要資料表與外鍵。",
+   "status": "fact",
+   "evidence": [
+    "migrations/001_init.sql:1-48"
+   ]
+  },
+  {
+   "title": "感測器連線狀態",
+   "file": "diagrams/state.mmd",
+   "description": "連線從建立到中斷。",
+   "status": "inference",
+   "evidence": [
+    "src/ingest/client.py:20-58"
+   ]
+  },
+  {
+   "title": "告警判斷內部流程",
+   "file": "diagrams/alerts.mmd",
+   "description": "一筆讀數進來後的每個分支。",
+   "status": "fact",
+   "evidence": [
+    "src/alerts/engine.py:20-80"
+   ],
+   "nodes": {
+    "H": {
+     "title": "hits 加一",
+     "description": "次數存在記憶體的字典裡，以感測器編號為鍵。服務重啟後歸零。",
+     "evidence": [
+      "src/alerts/engine.py:41-47"
+     ]
+    },
+    "N": {
+     "title": "send_mail",
+     "description": "同步呼叫，寄信期間不會處理下一筆讀數。",
+     "evidence": [
+      "src/alerts/mail.py:10-44"
+     ]
+    },
+    "Y": {
+     "title": "記錄錯誤",
+     "description": "只留一行日誌，不重試。設計文件要求重試三次。",
+     "evidence": [
+      "src/alerts/mail.py:38",
+      "docs/alerts.md:12"
+     ]
+    }
+   }
+  },
+  {
+   "title": "讀數寫入時序",
+   "file": "diagrams/seq.mmd",
+   "description": "包含資料庫逾時的情況。",
+   "status": "fact",
+   "evidence": [
+    "src/storage/writer.py:41-73"
+   ]
+  }
+ ],
+ "files": [
+  {
+   "path": "src/server.py",
+   "purpose": "服務進入點，啟動接入、告警與 API。",
+   "evidence": [
+    "src/server.py:12-42"
+   ]
+  },
+  {
+   "path": "src/ingest/client.py",
+   "purpose": "MQTT 連線、訂閱與訊息解析。",
+   "evidence": [
+    "src/ingest/client.py:20-88"
+   ]
+  },
+  {
+   "path": "src/storage/writer.py",
+   "purpose": "把讀數寫進 PostgreSQL。",
+   "evidence": [
+    "src/storage/writer.py:41-73"
+   ]
+  },
+  {
+   "path": "src/alerts/engine.py",
+   "purpose": "判斷連續超標並觸發通知。",
+   "evidence": [
+    "src/alerts/engine.py:20-80"
+   ]
+  },
+  {
+   "path": "src/alerts/mail.py",
+   "purpose": "組信與寄送。",
+   "evidence": [
+    "src/alerts/mail.py:10-44"
+   ]
+  },
+  {
+   "path": "src/api/limits.py",
+   "purpose": "修改感測器門檻的介面。",
+   "evidence": [
+    "src/api/limits.py:22-31"
+   ]
+  },
+  {
+   "path": "migrations/001_init.sql",
+   "purpose": "建立資料表。",
+   "evidence": [
+    "migrations/001_init.sql:1-48"
+   ]
+  },
+  {
+   "path": "docker-compose.yml",
+   "purpose": "單機部署設定。",
+   "evidence": [
+    "docker-compose.yml:1-37"
+   ]
+  }
+ ],
+ "iterations": [
+  {
+   "title": "加入告警寄信",
+   "description": "連續三次超標時寄信給值班人員。",
+   "commits": [
+    "b985e048efe308d010a775505f17868a83b6a208"
+   ],
+   "outcome": "active",
+   "evidence": [
+    "src/alerts/mail.py:10-44"
+   ]
+  },
+  {
+   "title": "批次寫入",
+   "description": "曾改為每 100 筆提交一次，因遺失讀數而撤回。",
+   "commits": [
+    "e61dc7ff4bf641c885d0e7f738b3ba837f38e9c3",
+    "9aaf850ee5427f2b7818a9353fd2160fcf8c5d54"
+   ],
+   "outcome": "reverted",
+   "evidence": [
+    "src/storage/writer.py:41-73"
+   ]
+  }
+ ]
+}

@@ -155,7 +155,7 @@ Append dated entries, for example:
 - Implementation still needs verification.
 ```
 
-Notes render as escaped text, with simple heading/bullet formatting. No arbitrary HTML. Each distinct build publishes a new snapshot containing the model, referenced diagrams and notes. Earlier snapshots remain independent of overwritten current diagrams. The report history tab allows browsing any snapshot; identical builds are deduplicated.
+Notes render as escaped text, with headings, bullets, `**bold**` and backtick code. No arbitrary HTML. Start each entry with a dated heading as above: the report lists dated entries newest first, while the file itself stays append-only. Each distinct build publishes a new snapshot containing the model, referenced diagrams and notes. Earlier snapshots remain independent of overwritten current diagrams. The report history tab allows browsing any snapshot; identical builds are deduplicated.
 
 ## Git changes since the previous analysis (v0.2.0)
 

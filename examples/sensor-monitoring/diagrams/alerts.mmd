@@ -1,0 +1,10 @@
+flowchart TB
+  R(收到讀數) --> C{value > limit?}
+  C -- 否 --> Z(hits 歸零)
+  C -- 是 --> H(hits 加一<br/>記憶體)
+  H --> T{hits == 3?}
+  T -- 否 --> E(等待下一筆)
+  T -- 是 --> N(send_mail<br/>timeout 5s):::main
+  N --> O{成功?}
+  O -- 是 --> L(寫入 alert_log)
+  O -- 否 --> Y(記錄錯誤<br/>不重試):::warn

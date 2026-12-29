@@ -1,0 +1,16 @@
+erDiagram
+  SITE ||--o{ SENSOR : 擁有
+  SENSOR ||--o{ READING : 產生
+  SENSOR ||--o{ ALERT_LOG : 觸發
+  SITE { int id PK
+ string name }
+  SENSOR { int id PK
+ int site_id FK
+ float limit }
+  READING { bigint id PK
+ int sensor_id FK
+ float value
+ timestamptz at }
+  ALERT_LOG { int id PK
+ int sensor_id FK
+ string status }

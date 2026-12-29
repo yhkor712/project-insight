@@ -1,6 +1,12 @@
-# Project Insight v0.4.0
+# Project Insight v0.4.1
 
 讓 Claude Code 或 Codex 理解現有專案，將架構、資料關係、流程、檔案、討論記錄和歷史快照集中在一個離線 HTML。這是 Skill，不是獨立程式碼掃描器；AI 負責分析，Python 指令負責打包。
+
+## 示例
+
+![圖形頁：左邊是完整的流程圖，右邊是說明](examples/sensor-monitoring/images/diagram.png)
+
+[examples/sensor-monitoring](examples/sensor-monitoring/) 有五個頁面的截圖，以及可以下載後直接開啟的完整報告。內容是虛構專案。
 
 ## 安裝（macOS / Linux / WSL）
 
@@ -73,7 +79,7 @@ Windows PowerShell：`Start-Process .project-insight/index.html`。
 └── history/         # 每個已發布狀態的獨立快照（包括圖形和記錄）
 ```
 
-圖形支援切換、縮放、拖動、適合畫面、全螢幕，流程圖的方框可以點開看說明與程式碼位置。文件可搜尋。過去快照可查看同一份五頁報告。相同內容連續打包不會新增快照。
+圖形支援切換、縮放、拖動、完整顯示、原始大小、全螢幕，流程圖的方框可以點開看說明與程式碼位置。文件可搜尋。過去快照可查看同一份五頁報告。相同內容連續打包不會新增快照。
 
 ## 注意
 
@@ -97,6 +103,17 @@ bash uninstall.sh both
 
 - Claude Code Skills: https://code.claude.com/docs/en/skills
 - Codex Skills: https://developers.openai.com/codex/skills
+
+## v0.4.1 · 重排版面
+
+- 圖形：一打開就完整顯示，並隨視窗大小調整；說明移到右邊。圖縮得太小時，按「原始大小」看清文字。
+- 概覽：衝突、尚未確認和推測的項目排在最前面，分析範圍等背景資料移到右邊。
+- 文件：改成緊湊的表格，不再重複顯示路徑。
+- 記錄：依日期排列，最新的在最上面；支援粗體和程式碼格式。
+- 歷史：左邊看變更，右邊選版本，切換時留在同一頁。
+- 新增示例報告。
+
+現有報告換上新版面的方法與 v0.3.0 相同，不需要重新分析。
 
 ## v0.4.0 · 兩層圖形
 

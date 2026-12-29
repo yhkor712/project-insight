@@ -3,7 +3,7 @@ name: project-insight
 description: Analyze local source code and make a unified, offline HTML report of the project's architecture, component responsibilities, data relationships, workflows, communication, deployment and relevant file structure. Use when asked to understand, visualize, explain, review, initialize or update Project Insight, record related discussion or design decisions, correct an AI misunderstanding, compare previous project analyses, or trace intervening local Git commits and iterations. Work with Claude Code or Codex on local files without modifying application code.
 ---
 
-# Project Insight v0.4.0
+# Project Insight v0.4.1
 
 Understand the actual implementation first; present the understanding in one browser report. Default to Traditional Chinese, retaining exact technical names; adapt content language on request. Keep the workflow local, read-only with respect to application code, and lightweight.
 

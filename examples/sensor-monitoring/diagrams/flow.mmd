@@ -1,0 +1,8 @@
+flowchart TB
+  S(感測器):::ext --> I(感測器接入<br/>MQTT)
+  I --> W(資料寫入<br/>PostgreSQL):::main
+  W --> A(告警規則)
+  W --> P(查詢介面<br/>REST)
+  P --> U(管理後台)
+  A -- 連續三次超標 --> M(寄信通知)
+  A -. 尚未核對 .-> F(閥門端程式):::warn

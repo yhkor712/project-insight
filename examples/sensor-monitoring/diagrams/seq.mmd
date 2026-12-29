@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant D as 感測器
+  participant B as Broker
+  participant I as 接入服務
+  participant P as PostgreSQL
+  D->>B: publish sensors/+/reading
+  B->>I: on_message
+  I->>P: INSERT readings
+  alt 寫入成功
+    P-->>I: OK
+  else 逾時
+    P-->>I: timeout 5s
+    Note over I: 這筆讀數會遺失
+  end

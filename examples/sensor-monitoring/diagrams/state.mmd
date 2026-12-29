@@ -1,0 +1,6 @@
+stateDiagram-v2
+  [*] --> 離線
+  離線 --> 連線中: connect()
+  連線中 --> 已連線: CONNACK
+  連線中 --> 離線: timeout 10s
+  已連線 --> 離線: disconnect
